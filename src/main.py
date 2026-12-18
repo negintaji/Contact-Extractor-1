@@ -5,6 +5,7 @@ from src.file_handler import read_file, write_file
 from src.person1 import extract_emails, extract_phones
 from src.cleaner import remove_contacts
 from src.excel_handler import save_to_excel
+from src.report import display_report
 
 
 def main():
@@ -28,17 +29,9 @@ def main():
     emails = extract_emails(text)
     phones = extract_phones(text)
 
-    # Display extraction report
-    print("\n========== Extraction Report ==========")
-
-    print(f"\nTotal emails found: {len(emails)}")
-    for email in emails:
-        print(email)
-
-    print(f"\nTotal phone numbers found: {len(phones)}")
-    for phone in phones:
-        print(phone)
-
+ # Display extraction report
+    display_report(emails, phones)
+    
     # Save contacts to Excel
     output_path = Path(__file__).resolve().parent.parent / "output" / "contacts.xlsx"
 
