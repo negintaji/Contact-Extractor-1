@@ -46,7 +46,6 @@ def get_file_content():
 
         print("Please try again.\n")
 
-
 def write_file(file_path, content):
     """
     Safely write content to a text file.
